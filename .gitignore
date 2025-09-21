@@ -1,0 +1,49 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+logs
+*.log
+logs/*.log
+
+# Build outputs
+dist/
+build/
+.cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Coverage and testing
+coverage/
+*.lcov
+
+# Temp files
+*.tmp
+*.swp
+*.swm
+*.swo
+*.swp
+*.swn
+
+# Generated lock files (optional, keep if you want to lock deps)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
