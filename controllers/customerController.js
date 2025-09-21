@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 import ExcelJS from "exceljs";
 
 dotenv.config();
-console.log("🚀 ~ process.env.SHOPIFY_ACCESS_TOKEN:", process.env.SHOPIFY_ACCESS_TOKEN)
+console.log("process.env.SHOPIFY_ACCESS_TOKEN:", process.env.SHOPIFY_ACCESS_TOKEN)
 
 const shopify = axios.create({
   baseURL: `https://${process.env.SHOPIFY_STORE_DOMAIN}/admin/api/2025-04`,
@@ -49,7 +49,7 @@ export const exportCustomers = async (req, res) => {
       await new Promise(resolve => setTimeout(resolve, 300));
     }
 
-    logger.info(`✅ Total Customers fetched: ${customers.length}`);
+    logger.info(`Total Customers fetched: ${customers.length}`);
 
     // ---- Prepare Excel ----
     const workbook = new ExcelJS.Workbook();
@@ -96,12 +96,12 @@ export const exportCustomers = async (req, res) => {
 
     res.json({
       success: true,
-      message: `✅ Customers exported successfully`,
+      message: `Customers exported successfully`,
       filePath,
     });
   } catch (error) {
     logger.error(
-      `❌ Error exporting customers: ${error.response?.data?.errors || error.message}`
+      `Error exporting customers: ${error.response?.data?.errors || error.message}`
     );
     res.status(500).json({ error: "Failed to export customers" });
   }
